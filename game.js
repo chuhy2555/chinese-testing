@@ -35,6 +35,8 @@ const verbStep = document.querySelector("#verb-step");
 let holdTimer = null;
 let nextDialogTimer = null;
 let heldCard = null;
+let categoryHoverTimer = null;
+let hoveredCategoryButton = null;
 let activeCategory = null;
 const pageByCategory = { noun: 0, verb: 0 };
 
@@ -69,6 +71,7 @@ function updateBoard() {
 
     categoryButton.disabled = Boolean(choice);
     categoryButton.setAttribute("aria-pressed", String(Boolean(choice)));
+    categoryButton.classList.toggle("has-selection", Boolean(choice));
 
     if (choice) {
       wordContainer.style.backgroundImage = `url("${choice.image}")`;
@@ -112,6 +115,34 @@ function clearHold() {
   }
 }
 
+function clearCategoryHover() {
+  window.clearTimeout(categoryHoverTimer);
+  categoryHoverTimer = null;
+  if (hoveredCategoryButton) {
+    hoveredCategoryButton.classList.remove("is-holding");
+    hoveredCategoryButton = null;
+  }
+}
+
+function startCategoryHover(button) {
+  const categoryName = button.dataset.category;
+  if (selections[categoryName] || dialog.open) {
+    return;
+  }
+
+  clearCategoryHover();
+  hoveredCategoryButton = button;
+  button.classList.add("is-holding");
+  categoryHoverTimer = window.setTimeout(() => {
+    categoryHoverTimer = null;
+    button.classList.remove("is-holding");
+    hoveredCategoryButton = null;
+    if (!selections[categoryName] && !dialog.open) {
+      openChoices(categoryName);
+    }
+  }, HOLD_DURATION);
+}
+
 function chooseWord(categoryName, choice) {
   clearHold();
   selections[categoryName] = choice;
@@ -146,6 +177,7 @@ function startHold(card, categoryName, choice) {
 function openChoices(categoryName) {
   window.clearTimeout(nextDialogTimer);
   nextDialogTimer = null;
+  clearCategoryHover();
   clearHold();
   activeCategory = categoryName;
   const category = categories[categoryName];
@@ -231,11 +263,10 @@ function resetGame() {
 
 document.querySelectorAll(".category").forEach((button) => {
   button.addEventListener("pointerenter", () => {
-    const categoryName = button.dataset.category;
-    if (!selections[categoryName] && !dialog.open) {
-      openChoices(categoryName);
-    }
+    startCategoryHover(button);
   });
+  button.addEventListener("pointerleave", clearCategoryHover);
+  button.addEventListener("blur", clearCategoryHover);
   button.addEventListener("focus", () => {
     const categoryName = button.dataset.category;
     if (!selections[categoryName] && !dialog.open) {

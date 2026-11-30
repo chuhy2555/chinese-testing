@@ -180,6 +180,7 @@ button {
 }
 
 .category-noun {
+  --category-color: var(--green);
   top: 20.25%;
   left: 3.08%;
   width: 37.5%;
@@ -187,6 +188,7 @@ button {
 }
 
 .category-verb {
+  --category-color: var(--red);
   top: 20.25%;
   left: 57.08%;
   width: 37.5%;
@@ -213,11 +215,30 @@ button {
   cursor: default;
 }
 
+.category.is-holding::after {
+  position: absolute;
+  inset: auto 0 0;
+  height: 6px;
+  background: var(--category-color);
+  content: "";
+  animation: hold-progress 2s linear forwards;
+  pointer-events: none;
+}
+
+.category.has-selection::after {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+  border: clamp(3px, 0.75vw, 12px) solid var(--category-color);
+  content: "";
+  pointer-events: none;
+}
+
 .category-label {
   position: absolute;
   top: 12px;
   left: 50%;
-  z-index: 1;
+  z-index: 3;
   display: flex;
   align-items: center;
   gap: 7px;
