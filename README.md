@@ -12,6 +12,10 @@ python3 -m http.server 8000
 
 然後瀏覽 `http://localhost:8000`。
 
+## 部署到 GitHub Pages
+
+首次部署前，請在 GitHub 儲存庫的 **Settings → Pages** 將 **Build and deployment → Source** 設為 **GitHub Actions**。之後推送到 `main` 分支時，`.github/workflows/pages.yml` 會自動部署網站；可在 **Actions** 頁面查看部署狀態。
+
 ## 遊戲流程
 
 1. 在主畫面將鼠標移到綠色名詞框或紅色動詞框，開啟該類的二選一詞卡。
