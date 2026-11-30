@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="zh-Hant-HK">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="透過滑鼠停留及粵語朗讀，練習名詞和動詞二素句。"
+    />
+    <title>二選一句・詞語配對遊戲</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <header class="topbar">
+        <a class="brand" href="./" aria-label="二選一句首頁">
+          <span class="brand-mark" aria-hidden="true">句</span>
+          <span>二選一句</span>
+        </a>
+        <p class="instructions">
+          移動鼠標到框格或詞卡上，停留兩秒聽讀音並完成選擇。
+        </p>
+        <button class="restart-button" id="restart-button" type="button" hidden>
+          再玩一次 <span aria-hidden="true">↻</span>
+        </button>
+      </header>
+
+      <section class="game" aria-label="二選一句遊戲">
+        <div class="game-status" aria-live="polite">
+          <div class="step-indicator" aria-label="選擇進度">
+            <span class="step" id="noun-step">名詞</span>
+            <span class="step-divider" aria-hidden="true"></span>
+            <span class="step" id="verb-step">動詞</span>
+          </div>
+          <p id="status-message">先選綠色名詞，再選紅色動詞，組成一句話。</p>
+        </div>
+
+        <div class="board" id="board">
+          <img
+            class="board-image"
+            src="1.png"
+            alt="二選一句主畫面：左邊綠色名詞框，右邊紅色動詞框"
+          />
+
+          <button
+            class="category category-noun"
+            id="noun-category"
+            type="button"
+            aria-label="選擇綠色名詞"
+            data-category="noun"
+          >
+            <span class="category-label">名詞 <span aria-hidden="true">NOUN</span></span>
+            <span class="selected-word" id="noun-word"></span>
+          </button>
+          <button
+            class="category category-verb"
+            id="verb-category"
+            type="button"
+            aria-label="選擇紅色動詞"
+            data-category="verb"
+          >
+            <span class="category-label">動詞 <span aria-hidden="true">VERB</span></span>
+            <span class="selected-word" id="verb-word"></span>
+          </button>
+        </div>
+
+        <p class="sentence" id="sentence" aria-live="polite" hidden></p>
+        <p class="voice-note" id="voice-note" hidden></p>
+      </section>
+
+      <dialog class="choice-dialog" id="choice-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-heading">
+          <div>
+            <p class="eyebrow" id="dialog-eyebrow">二選一</p>
+            <h1 id="dialog-title" tabindex="-1">選一張詞卡</h1>
+          </div>
+          <button
+            class="close-button"
+            id="close-dialog"
+            type="button"
+            aria-label="返回主畫面"
+          >×</button>
+        </div>
+        <p class="dialog-hint" id="dialog-hint">
+          將鼠標移到詞卡上，停留兩秒即可選擇。
+        </p>
+        <div class="choice-list" id="choice-list"></div>
+        <nav class="choice-pagination" aria-label="詞卡頁次">
+          <button class="page-button" id="previous-page" type="button">
+            <span aria-hidden="true">←</span> 上一頁
+          </button>
+          <span class="page-indicator" id="page-indicator" aria-live="polite"></span>
+          <button class="page-button" id="next-page" type="button">
+            下一頁 <span aria-hidden="true">→</span>
+          </button>
+        </nav>
+      </dialog>
+
+      <footer class="footer">
+        <span>綠色代表名詞</span>
+        <span class="footer-dot" aria-hidden="true"></span>
+        <span>紅色代表動詞</span>
+      </footer>
+    </main>
+    <script src="game.js" defer></script>
+  </body>
+</html>
