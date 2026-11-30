@@ -213,6 +213,7 @@ button {
 
 .category:disabled {
   cursor: default;
+  opacity: 1;
 }
 
 .category.is-holding::after {
