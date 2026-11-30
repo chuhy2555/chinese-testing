@@ -14,7 +14,7 @@ python3 -m http.server 8000
 
 ## 部署到 GitHub Pages
 
-首次部署前，請在 GitHub 儲存庫的 **Settings → Pages** 將 **Build and deployment → Source** 設為 **GitHub Actions**。之後推送到 `main` 分支時，`.github/workflows/pages.yml` 會自動部署網站；可在 **Actions** 頁面查看部署狀態。
+在 GitHub 儲存庫的 **Settings → Pages** 將 **Build and deployment → Source** 設為 **Deploy from a branch**，選擇 `main` 分支及 `/(root)` 資料夾後按 **Save**。儲存庫更新後，GitHub Pages 會自動發布根目錄內的靜態網站檔案。
 
 ## 遊戲流程
 
