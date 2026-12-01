@@ -126,21 +126,21 @@ button {
 }
 
 .step:first-child {
-  border-color: rgb(131 223 87 / 32%);
-}
-
-.step:last-child {
   border-color: rgb(255 77 83 / 32%);
 }
 
+.step:last-child {
+  border-color: rgb(131 223 87 / 32%);
+}
+
 .step.is-complete {
-  background: rgb(131 223 87 / 13%);
-  color: #a9f486;
+  background: rgb(255 77 83 / 13%);
+  color: #ff9a9d;
 }
 
 #verb-step.is-complete {
-  background: rgb(255 77 83 / 13%);
-  color: #ff9a9d;
+  background: rgb(131 223 87 / 13%);
+  color: #a9f486;
 }
 
 .step-divider {
@@ -180,7 +180,7 @@ button {
 }
 
 .category-noun {
-  --category-color: var(--green);
+  --category-color: var(--red);
   top: 20.8%;
   left: 3.2%;
   width: 38.3%;
@@ -188,7 +188,7 @@ button {
 }
 
 .category-verb {
-  --category-color: var(--red);
+  --category-color: var(--green);
   top: 20.8%;
   left: 58.5%;
   width: 38.3%;
@@ -203,12 +203,12 @@ button {
 
 .category-noun:hover:not(:disabled),
 .category-noun:focus-visible:not(:disabled) {
-  box-shadow: inset 0 0 0 5px var(--green);
+  box-shadow: inset 0 0 0 5px var(--red);
 }
 
 .category-verb:hover:not(:disabled),
 .category-verb:focus-visible:not(:disabled) {
-  box-shadow: inset 0 0 0 5px var(--red);
+  box-shadow: inset 0 0 0 5px var(--green);
 }
 
 .category:disabled {
@@ -426,7 +426,7 @@ button {
   min-width: 0;
   overflow: hidden;
   padding: 0;
-  border: 2px solid #3b4650;
+  border: 2px solid var(--choice-color, var(--green));
   border-radius: 13px;
   background-color: #000;
   background-position: center;

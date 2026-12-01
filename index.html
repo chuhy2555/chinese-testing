@@ -32,21 +32,21 @@
             <span class="step-divider" aria-hidden="true"></span>
             <span class="step" id="verb-step">動詞</span>
           </div>
-          <p id="status-message">先選綠色名詞，再選紅色動詞，組成一句話。</p>
+          <p id="status-message">先選紅色名詞，再選綠色動詞，組成一句話。</p>
         </div>
 
         <div class="board" id="board">
           <img
             class="board-image"
             src="1.png"
-            alt="二選一句主畫面：左邊綠色名詞框，右邊紅色動詞框"
+            alt="二選一句主畫面：左邊紅色名詞框，右邊綠色動詞框"
           />
 
           <button
             class="category category-noun"
             id="noun-category"
             type="button"
-            aria-label="選擇綠色名詞"
+            aria-label="選擇紅色名詞"
             data-category="noun"
           >
             <span class="category-label">名詞 <span aria-hidden="true">NOUN</span></span>
@@ -56,7 +56,7 @@
             class="category category-verb"
             id="verb-category"
             type="button"
-            aria-label="選擇紅色動詞"
+            aria-label="選擇綠色動詞"
             data-category="verb"
           >
             <span class="category-label">動詞 <span aria-hidden="true">VERB</span></span>
@@ -97,9 +97,9 @@
       </dialog>
 
       <footer class="footer">
-        <span>綠色代表名詞</span>
+        <span>紅色代表名詞</span>
         <span class="footer-dot" aria-hidden="true"></span>
-        <span>紅色代表動詞</span>
+        <span>綠色代表動詞</span>
       </footer>
     </main>
     <script src="game.js" defer></script>

@@ -2,7 +2,7 @@ const HOLD_DURATION = 2000;
 const categories = {
   noun: {
     label: "名詞",
-    color: "#83df57",
+    color: "#ff4d53",
     choices: [
       { word: "劉紫睛", image: "2.png", side: "left" },
       { word: "丘芷晴", image: "2.png", side: "right" },
@@ -10,7 +10,7 @@ const categories = {
   },
   verb: {
     label: "動詞",
-    color: "#ff4d53",
+    color: "#83df57",
     choices: [
       { word: "舞獅", image: "3.png", side: "left" },
       { word: "打鼓", image: "3.png", side: "right" },
@@ -257,7 +257,7 @@ function resetGame() {
   pageByCategory.noun = 0;
   pageByCategory.verb = 0;
   voiceNote.hidden = true;
-  statusMessage.textContent = "先選綠色名詞，再選紅色動詞，組成一句話。";
+  statusMessage.textContent = "先選紅色名詞，再選綠色動詞，組成一句話。";
   updateBoard();
 }
 
@@ -285,7 +285,7 @@ closeDialogButton.addEventListener("click", () => {
   clearHold();
   dialog.close();
   if (!selections.noun && !selections.verb) {
-    statusMessage.textContent = "先選綠色名詞，再選紅色動詞，組成一句話。";
+    statusMessage.textContent = "先選紅色名詞，再選綠色動詞，組成一句話。";
   }
   activeCategory = null;
 });
