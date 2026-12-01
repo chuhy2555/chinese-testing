@@ -181,18 +181,18 @@ button {
 
 .category-noun {
   --category-color: var(--green);
-  top: 20.25%;
-  left: 3.08%;
-  width: 37.5%;
-  height: 72.65%;
+  top: 20.8%;
+  left: 3.2%;
+  width: 38.3%;
+  height: 74.4%;
 }
 
 .category-verb {
   --category-color: var(--red);
-  top: 20.25%;
-  left: 57.08%;
-  width: 37.5%;
-  height: 72.65%;
+  top: 20.8%;
+  left: 58.5%;
+  width: 38.3%;
+  height: 74.4%;
 }
 
 .category:hover:not(:disabled),
@@ -216,8 +216,9 @@ button {
   opacity: 1;
 }
 
-.category.is-holding::after {
+.category.is-holding::before {
   position: absolute;
+  z-index: 2;
   inset: auto 0 0;
   height: 6px;
   background: var(--category-color);
@@ -464,6 +465,7 @@ button {
 }
 
 .choice-card.is-holding::after {
+  z-index: 1;
   height: 5px;
   animation: hold-progress 2s linear forwards;
 }
